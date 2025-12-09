@@ -1,0 +1,15 @@
+<body>
+  <h1>Time Stream</h1>
+  <pre id="stream"></pre>
+
+  <script>
+    const es = new EventSource("/stream/time");
+    const box = document.getElementById("stream");
+    es.onmessage = (e) => {
+      const id = e.lastEventId;
+      const timestamp = e.data;
+      box.textContent += `${id}  ${timestamp}\n`;
+    };
+    es.onerror = err => console.error("SSE error:", err);
+  </script>
+</body>

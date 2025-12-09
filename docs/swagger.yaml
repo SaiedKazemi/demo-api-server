@@ -1,0 +1,156 @@
+basePath: /v1.0
+definitions:
+  main.APIResponse:
+    properties:
+      data: {}
+      error:
+        type: string
+      status:
+        type: string
+    type: object
+  main.User:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+host: localhost:5000
+info:
+  contact: {}
+  description: A simple demo API in Go with streaming support
+  title: Demo API
+  version: "1.0"
+paths:
+  /status:
+    get:
+      description: Returns version, uptime, and the number of connections
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+      summary: Return status
+      tags:
+      - status
+  /stream/time:
+    get:
+      description: Returns server time every second until the client disconnects
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: Server-sent events stream
+          schema:
+            type: string
+      summary: Stream server time every second
+      tags:
+      - stream
+  /users:
+    delete:
+      description: Handles GET, POST, PATCH, DELETE for users
+      parameters:
+      - description: User ID for GET, PATCH, DELETE
+        in: query
+        name: id
+        type: integer
+      - description: User object for POST/PATCH
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/main.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+      summary: Users API
+      tags:
+      - users
+    get:
+      description: Handles GET, POST, PATCH, DELETE for users
+      parameters:
+      - description: User ID for GET, PATCH, DELETE
+        in: query
+        name: id
+        type: integer
+      - description: User object for POST/PATCH
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/main.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+      summary: Users API
+      tags:
+      - users
+    patch:
+      description: Handles GET, POST, PATCH, DELETE for users
+      parameters:
+      - description: User ID for GET, PATCH, DELETE
+        in: query
+        name: id
+        type: integer
+      - description: User object for POST/PATCH
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/main.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+      summary: Users API
+      tags:
+      - users
+    post:
+      description: Handles GET, POST, PATCH, DELETE for users
+      parameters:
+      - description: User ID for GET, PATCH, DELETE
+        in: query
+        name: id
+        type: integer
+      - description: User object for POST/PATCH
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/main.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/main.APIResponse'
+      summary: Users API
+      tags:
+      - users
+swagger: "2.0"
